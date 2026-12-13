@@ -1,0 +1,12 @@
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+*.cache
+*.lia.cache
+*.vscode
+
+# Generated Makefile (regenerate from _CoqProject on Unix/POSIX shells)
+Makefile
+Makefile.conf
