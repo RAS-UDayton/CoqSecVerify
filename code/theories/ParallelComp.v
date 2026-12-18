@@ -52,7 +52,7 @@ Fixpoint generate_synchronized_trace
   (fuel : nat)
   (curr_q1 : Q1)
   (curr_q2 : Q2)
-  (curr_env : Eval) : list (Q1 * Q2 * Act * Eval) := (* <-- Added Eval here *)
+  (curr_env : Eval) : list (Q1 * Q2 * Act * Eval) :=
   match fuel with
   | 0 => []
   | S n =>

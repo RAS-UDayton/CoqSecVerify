@@ -98,7 +98,7 @@ Definition monitor_effect : Eval -> Eval :=
   fun e => e.
 
 (** ** MAX value for overflow checking *)
-Definition MAX_UINT16 : nat := 65535. (* 2^32 - 1 *)
+Definition MAX_UINT16 : nat := 65535. (* 2^16 - 1 *)
 Definition MAX_SMALL : nat := 1000.        (* For testing *)
 Compute list_mem Nat.eqb 3 [1; 2; 3; 4].  (* should give true *)
 Compute list_mem Nat.eqb 5 [1; 2; 3; 4].  (* should give false *)

@@ -3,8 +3,6 @@ Require Import code.theories.ProgramGraph.
 Require Import code.theories.TransitionSystem.
 Require Import code.theories.ParallelComp.
 Require Import code.theories.Examples.Mult.
-Require Import code.theories.Examples.MultMonitor.
-Require Import code.theories.Examples.MultProofs.
 
 (*Iterative Multiplication Proof with no Parallel composition*)
 (* Multiplication transition system *)

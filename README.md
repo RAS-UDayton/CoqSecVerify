@@ -1,60 +1,101 @@
-# Artifact: From Program Graphs to Proofs: Automating Security Verification with Coq
+# CoqSecVerify — Verification artifact
 
-## Dependencies and Version
+This package supports the manuscript *A Coq-Based Framework for Compositional
+Verification of Software Security and Safety Properties*. The active formalization
+uses generated formula-progression monitors and passive program–monitor
+composition. Legacy case-specific predicted-effect monitors and their proofs
+are retained under `historical/` for archival reference only;
+they are excluded from the active build and are not evidence for the paper.
 
-* **Rocq Version:** Rocq 9.0 (tested with Rocq Platform `2025.08`).
-* **Extra Packages:** None. Only standard Rocq / Coq standard library modules are required.
-* **Shell Environment:**
-  * **Linux / macOS:** Bash and `rocq` (or `coqc`) on `PATH`.
-  * **Windows:** Git Bash (included with Git for Windows) plus a Rocq installation.
+## Requirements
 
-## Installing Dependencies
+- Rocq Prover 9.1.x, on the PATH. The original HTTP measurements used 9.1.0.
+  The internal reviewer independently rebuilt the previous artifact on 9.1.1.
+- Python 3.10+ for the build and benchmark scripts.
+- `psutil` for the HTTP benchmark only (`python -m pip install psutil`).
 
-* **Rocq:** Download and install from the [Rocq Installation Guide](https://rocq-prover.org/install), browse [Rocq Prover and Rocq Platform releases](https://rocq-prover.org/releases), or view [Rocq Platform 2025.08.0 Release Notes](https://rocq-prover.org/releases/2025.08.0).
-* **Git Bash (Windows):** Install from [Git for Windows](https://gitforwindows.org/) or [Git Install for Windows](https://git-scm.com/install/windows).
+## Clean full build and assumption checks
 
-## Building and Cleaning
+Extract the ZIP, open a terminal in its root (the directory containing this
+README), and run:
 
-Run all build and clean commands from the `code/` directory in Bash (or Git Bash on Windows):
-
-```bash
-cd code
-chmod +x build.sh clean.sh
-./build.sh
-```
-To remove generated build files run:
-```bash
-cd code
-./clean.sh
+```sh
+python run_full_build.py
 ```
 
-# Extending the Framework with New Case Studies
+On systems where Python 3 is invoked as `python3`, use that command instead.
+On Windows the command also works with `py -3`. If Rocq is not on PATH,
+use `--rocq /path/to/rocq` (quote a path containing spaces).
 
-To add a new case study (`<Case>`) to the project, add shared definitions to `theories/Prelude.v`, create three files under `theories/Examples/`, and append them in dependency order to `code/_CoqProject`.
+The script removes stale Rocq build outputs from the active source tree,
+compiles every file listed in `code/_CoqProject` in
+dependency order, captures the Rocq version, and records the stack limit where
+available. It does not change the stack size. The legacy `Time Eval compute`
+on a large unary-natural RPM trace is excluded.
 
-## 1. Extend `theories/Prelude.v`
+The expected result is a final `PASS` line and
+`Closed under the global context` for every listed `Print Assumptions` command.
+A compilation error or a missing closed-assumption report causes a nonzero
+exit code. The script generates:
 
-Put shared types, environment/state definitions, and reusable helpers in `theories/Prelude.v` so later modules can import them without duplication.
+- `evidence/r4_full_build.log`
+- `evidence/r4_full_compile_times.csv`
 
-* **Add shared domain constructs:** Introduce new variable types, state fields, value domains, or environment structures if the new case study requires distinct variable kinds or additional state information.
-* **Add reusable helpers:** Place common guards, decidable checks, or general helper lemmas used across multiple case studies or shared between a program graph and its monitor.
-* **Keep case-specific logic out:** Keep transitions, monitor rules, and case-specific theorems inside `theories/Examples/` rather than `Prelude.v`.
+The supplied build log records validation of the original candidate package. Repository paths have been adjusted for this public layout; rerun the build to independently validate it.
 
-## 2. Adding a New Case Study
+## Formal and executable evidence
 
-To extend the framework with a new case study (`<Case>`):
+- `FormulaCorrectness.v`: formula progression correctness.
+- `PassiveComp.v` and `PassiveArithmetic.v`: passive projection/lift,
+  repeated-addition invariants and the conditional RPM range guarantee.
+- `PassiveChecks.v`: the five repeated-addition configurations, three RPM
+  configurations, generated-monitor violation localization at transition 12,
+  and the additional (1, 40000) example distinguishing strict arithmetic
+  range checking from final-product representability.
+- `HTTPSecurityExtended.v`: generated HTTP monitors and checked examples of
+  the original and controlled variants.
+- `HTTPUniversal.v`: original HTTP model relational step agreement,
+  determinism, binary-input stopping and prefix bounds, and executable
+  violation profiles.
 
-1. **Extend `theories/Prelude.v` (if needed):** Add shared types, variable/state definitions, or reusable helper lemmas needed across modules while keeping case-specific logic in `theories/Examples/`.
-2. **Add the three case study files under `theories/Examples/`:**
-   * `theories/Examples/<Case>.v` — Program graph definitions and transition system setup.
-   * `theories/Examples/<Case>Monitor.v` — Monitor program graph and guard/status definitions.
-   * `theories/Examples/<Case>Proofs.v` — Single-trace evaluation helpers (`Eval compute`) and transition-system safety proofs (`Lemma` / `Theorem`). Case-specific step records, monitor lists, and environment lookups may remain explicit per case study.
-3. **Update `code/_CoqProject` in dependency order:** Append the new files at the end of `code/_CoqProject` in order:
+The RPM specification is deliberately unchanged: all addition/doubling outputs
+must satisfy the 16-bit range for both the accumulator and doubled operand.
+Arithmetic models use natural numbers, not fixed-width machine arithmetic.
 
-```text
-theories/Examples/<Case>.v
-theories/Examples/<Case>Monitor.v
-theories/Examples/<Case>Proofs.v
+## HTTP benchmark
+
+The original HTTP timing and validation data are preserved without modification
+in `evidence/security_results.zip` (converted losslessly from the previous RAR).
+It contains the original environment metadata, three CSV tables, and evaluation
+logs. The expected archive contains 1,114 configurations, 506 with violations,
+608 without violations, and 11,140 timing measurements.
+
+To independently verify the configurations without collecting new timings:
+
+```sh
+python benchmark_security.py --validate-only
 ```
 
-1. **Rebuild and verify:** Run `./clean.sh` followed by `./build.sh` in `code/`.
+To rerun the full timing and validation experiment:
+
+```sh
+python benchmark_security.py
+```
+
+The default performs ten repetitions of each configuration, each evaluating
+a batch of 100 executions. It starts a Rocq process per timing run, so a full
+run can take substantial time depending on hardware. Use
+`python benchmark_security.py --pilot` for a small preliminary run. Set a new
+results directory with `--output security_results_new` to avoid overwriting
+earlier generated outputs. The benchmark writes temporary Rocq source files
+under the active code directory and removes them on normal completion; it
+does not overwrite the committed `SecurityBench.v`. Peak-memory fields are
+platform-dependent and are not used as manuscript results.
+
+The existing timings concern the unchanged HTTP program and monitor algorithms.
+No new arithmetic execution timings are claimed. This artifact accompanies the manuscript prepared for journal submission.
+
+## Installation resources
+
+- [Rocq installation guide](https://rocq-prover.org/install)
+- [Rocq releases](https://rocq-prover.org/releases)

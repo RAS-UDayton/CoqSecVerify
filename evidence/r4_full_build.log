@@ -1,0 +1,143 @@
+UTC started: 2026-12-18T04:33:46.965144+00:00
+Platform: Windows-10-10.0.19045-SP0
+The Rocq Prover, version 9.1.0
+compiled with OCaml 4.14.2
+Stack limit unavailable on this platform; no stack setting changed.
+No stack-size adjustment requested.
+Source manifest (15 files):
+theories/Prelude.v
+theories/ProgramGraph.v
+theories/TransitionSystem.v
+theories/Monitor.v
+theories/ParallelComp.v
+theories/Examples/Mult.v
+theories/Examples/MultSimpleProofs.v
+theories/Examples/HTTP.v
+theories/SafetyFormula.v
+theories/FormulaCorrectness.v
+theories/PassiveComp.v
+theories/Examples/PassiveArithmetic.v
+theories/Examples/PassiveChecks.v
+theories/Examples/HTTPSecurityExtended.v
+theories/Examples/HTTPUniversal.v
+Clean: removed 0 generated compiler files.
+
+=== theories/Prelude.v ===
+File ".\theories/Prelude.v", line 101, characters 0-37:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+     = true
+     : bool
+     = false
+     : bool
+
+=== theories/ProgramGraph.v ===
+
+
+=== theories/TransitionSystem.v ===
+
+
+=== theories/Monitor.v ===
+
+
+=== theories/ParallelComp.v ===
+
+
+=== theories/Examples/Mult.v ===
+
+
+=== theories/Examples/MultSimpleProofs.v ===
+
+
+=== theories/Examples/HTTP.v ===
+
+
+=== theories/SafetyFormula.v ===
+
+
+=== theories/FormulaCorrectness.v ===
+Assumption checks (source order): formula_correct
+Closed under the global context
+
+=== theories/PassiveComp.v ===
+
+
+=== theories/Examples/PassiveArithmetic.v ===
+Assumption checks (source order): passive_projection, passive_lift, rpm_passive_range, mult_passive_invariant, mult_passive_accepting
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+=== theories/Examples/PassiveChecks.v ===
+Assumption checks (source order): mult_check_10, mult_check_50, mult_check_100, mult_check_250, mult_check_500, rpm_double_step, rpm_add_step, rpm_small_terminal, rpm_small_trace, rpm_medium_trace, rpm_medium_terminal, rpm_before_violation, rpm_at_violation, rpm_overflow_trace, rpm_overflow_terminal, rpm_representable_product_trace, rpm_representable_product_terminal
+File ".\theories/Examples/PassiveChecks.v", line 94, characters 0-90:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 97, characters 0-95:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 97, characters 0-95:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 100, characters 0-94:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 100, characters 0-94:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 105, characters 0-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 105, characters 0-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 112, characters 0-79:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 115, characters 0-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 115, characters 0-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File ".\theories/Examples/PassiveChecks.v", line 115, characters 0-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+=== theories/Examples/HTTPSecurityExtended.v ===
+Assumption checks (source order): counter_fault_detected, sequence_fault_detected, normal_sequence, original_authorization_violation, retry_threshold_detected, authorization_repair
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+=== theories/Examples/HTTPUniversal.v ===
+Assumption checks (source order): http_step_iff, http_deterministic, http_binary_stops, http_binary_path_bound, http_binary_profiles
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+PASS: 15/15 source files compiled; 34/34 assumption checks closed; wall time 25.517 s.
+Evidence: r4_full_build.log, r4_full_compile_times.csv

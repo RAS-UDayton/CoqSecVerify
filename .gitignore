@@ -10,3 +10,7 @@
 # Generated Makefile (regenerate from _CoqProject on Unix/POSIX shells)
 Makefile
 Makefile.conf
+
+__pycache__/
+*.pyc
+security_results_new/
