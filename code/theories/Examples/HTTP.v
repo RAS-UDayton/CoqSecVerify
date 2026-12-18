@@ -83,8 +83,9 @@ Definition guard_is_retry_400 : Cond := fun e =>
   (Nat.eqb (e var_status) 400) && (Nat.ltb (e var_repeat_attempts) (e var_MAX_REPEAT_ATTEMPTS)).
 Definition guard_is_terminal : Cond := fun e =>
   negb (guard_is_retry_400 e) &&   negb (Nat.eqb (e var_status) 0).
+(* The graph structure is input-independent; http_init_eval stores the inputs. *)
 Definition handler_pg (v a t db : nat) : ProgramGraph HandlerLoc HandlerAct := {|
-  PG_locs := [HStart; HReceived; HEvaluated; HTerminated];
+  PG_locs := [HStart; HReceived; HParsed; HEvaluated; HTerminated];
   PG_acts := [ActInit; ActParse; ActProcess; ActComplete];
   PG_init := HStart;
   PG_edges := [

@@ -7,9 +7,13 @@ theories/TransitionSystem.v
 theories/Monitor.v
 theories/ParallelComp.v
 theories/Examples/Mult.v
-theories/Examples/MultMonitor.v
-theories/Examples/MultProofs.v
 theories/Examples/MultSimpleProofs.v
 theories/Examples/HTTP.v
-theories/Examples/HTTPMonitor.v
-theories/Examples/HTTPProofs.v
+theories/SafetyFormula.v
+theories/FormulaCorrectness.v
+theories/PassiveComp.v
+theories/Examples/PassiveArithmetic.v
+theories/Examples/PassiveChecks.v
+
+theories/Examples/HTTPSecurityExtended.v
+theories/Examples/HTTPUniversal.v
